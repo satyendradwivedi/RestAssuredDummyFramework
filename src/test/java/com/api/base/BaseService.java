@@ -31,4 +31,20 @@ public class BaseService {
                 .body(payload)
                 .post(endpoint);
     }
+    
+    protected void setAuthToken(String token) {
+		requestSpecification.header("Authorization", "Bearer " + token);
+	}
+    public Response getRequest(String endpoint) {
+		return requestSpecification
+				.contentType(ContentType.JSON)
+				.get(endpoint);
+	}
+    
+    protected Response putRequest(Object payload, String endpoint) {
+    			return requestSpecification
+    					.contentType(ContentType.JSON)
+						.body(payload)
+						.put(endpoint);
+    }
 }
